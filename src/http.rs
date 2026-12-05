@@ -296,10 +296,22 @@ impl Client {
 
 impl Default for Client {
     fn default() -> Self {
-        let client = reqwest::ClientBuilder::new()
-            .user_agent(USER_AGENT)
-            .build()
-            .unwrap(); // user agent should be valid
+        let builder = reqwest::ClientBuilder::new().user_agent(USER_AGENT);
+
+        #[cfg(all(
+            feature = "rustls-tls-webpki-roots",
+            not(any(
+                feature = "native-tls",
+                feature = "native-tls-vendored",
+                feature = "rustls-tls-native-roots"
+            ))
+        ))]
+        let builder =
+            builder.tls_certs_only(webpki_root_certs::TLS_SERVER_ROOT_CERTS.iter().map(|cert| {
+                reqwest::Certificate::from_der(cert.as_ref()).expect("valid bundled root")
+            }));
+
+        let client = builder.build().expect("valid HTTP client configuration");
         Self { client }
     }
 }

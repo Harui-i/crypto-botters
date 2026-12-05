@@ -6,8 +6,8 @@ use crate::{
     http::{header::HeaderValue, *},
     websocket::*,
 };
-use hmac::{Hmac, Mac};
-use rand::{distributions::Alphanumeric, Rng};
+use hmac::{Hmac, KeyInit, Mac};
+use rand::{distr::Alphanumeric, RngExt};
 use serde::{de::DeserializeOwned, Deserialize, Serialize};
 use serde_json::json;
 use sha2::Sha256;
@@ -248,7 +248,7 @@ impl<H: FnMut(BitFlyerChannelMessage) + Send + 'static> WebSocketHandler
                         .duration_since(SystemTime::UNIX_EPOCH)
                         .unwrap(); // always after the epoch
                     let timestamp = time.as_millis() as u64;
-                    let nonce: String = rand::thread_rng()
+                    let nonce: String = rand::rng()
                         .sample_iter(&Alphanumeric)
                         .take(16)
                         .map(char::from)

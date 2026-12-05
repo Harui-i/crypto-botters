@@ -5,7 +5,7 @@ use std::{marker::PhantomData, time::SystemTime};
 use crate::traits::*;
 use crate::{http::*, websocket::*};
 use header::HeaderValue;
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use serde::{de::DeserializeOwned, Serialize};
 use sha2::Sha256;
 
