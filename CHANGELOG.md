@@ -1,9 +1,26 @@
-# Unreleased
-
-- Bundle HTTP/WebSocket transport; replace `generic_api_client` re-export with public `http` and `websocket` modules (breaking change).
-- Emit structured tracing diagnostics; examples initialize tracing-subscriber instead of env_logger.
-
 # Changelog
+
+## 0.9.0 (2026-12-05)
+
+### Changed
+- (BREAKING) Update reqwest to 0.13 and tokio-tungstenite to 0.30. If your
+  request handlers import reqwest types directly, update your dependency to
+  reqwest 0.13 or use the types re-exported by `crypto_botters::http`.
+  Consumers using tungstenite types alongside `TungsteniteError` should
+  use tungstenite 0.30.
+- With both rustls root features enabled, the HTTP client uses the platform
+  certificate verifier. To use only bundled Mozilla roots for HTTP, enable
+  `rustls-tls-webpki-roots` as the sole TLS feature.
+- Update the remaining direct dependencies to their latest stable releases
+  and refresh the lockfile.
+
+## 0.8.1 (2026-11-09)
+
+### Changed
+- (BREAKING) Bundle HTTP and WebSocket transport. Replace imports through
+  the `generic_api_client` re-export with `crypto_botters::http` and
+  `crypto_botters::websocket`.
+- Emit structured tracing diagnostics. The examples use tracing-subscriber.
 
 ## 0.8.0 (2026-11-03)
 

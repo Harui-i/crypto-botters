@@ -6,7 +6,7 @@ use crate::{
     http::{header::HeaderValue, *},
     websocket::*,
 };
-use hmac::{Hmac, Mac};
+use hmac::{Hmac, KeyInit, Mac};
 use serde::{de::DeserializeOwned, Serialize};
 use serde_json::json;
 use sha2::Sha256;

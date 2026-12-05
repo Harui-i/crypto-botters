@@ -522,20 +522,20 @@ pub enum WebSocketMessage {
 impl WebSocketMessage {
     fn from_message(message: tungstenite::Message) -> Option<Self> {
         match message {
-            tungstenite::Message::Text(text) => Some(Self::Text(text)),
-            tungstenite::Message::Binary(data) => Some(Self::Binary(data)),
-            tungstenite::Message::Ping(data) => Some(Self::Ping(data)),
-            tungstenite::Message::Pong(data) => Some(Self::Pong(data)),
+            tungstenite::Message::Text(text) => Some(Self::Text(text.to_string())),
+            tungstenite::Message::Binary(data) => Some(Self::Binary(data.into())),
+            tungstenite::Message::Ping(data) => Some(Self::Ping(data.into())),
+            tungstenite::Message::Pong(data) => Some(Self::Pong(data.into())),
             tungstenite::Message::Close(_) | tungstenite::Message::Frame(_) => None,
         }
     }
 
     fn into_message(self) -> tungstenite::Message {
         match self {
-            WebSocketMessage::Text(text) => tungstenite::Message::Text(text),
-            WebSocketMessage::Binary(data) => tungstenite::Message::Binary(data),
-            WebSocketMessage::Ping(data) => tungstenite::Message::Ping(data),
-            WebSocketMessage::Pong(data) => tungstenite::Message::Pong(data),
+            WebSocketMessage::Text(text) => tungstenite::Message::Text(text.into()),
+            WebSocketMessage::Binary(data) => tungstenite::Message::Binary(data.into()),
+            WebSocketMessage::Ping(data) => tungstenite::Message::Ping(data.into()),
+            WebSocketMessage::Pong(data) => tungstenite::Message::Pong(data.into()),
         }
     }
 }
@@ -634,7 +634,7 @@ fn error_kind(error: &TungsteniteError) -> &'static str {
         TungsteniteError::AlreadyClosed => "already_closed",
         TungsteniteError::Protocol(_) => "protocol",
         TungsteniteError::Capacity(_) => "capacity",
-        TungsteniteError::Utf8 => "utf8",
+        TungsteniteError::Utf8(_) => "utf8",
         TungsteniteError::Http(_) => "http_handshake",
         _ => "websocket",
     }
